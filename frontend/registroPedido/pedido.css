@@ -1,0 +1,465 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url('../img/plano-de-fundo.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Header Fixo/Sticky */
+.cabecalho {
+    position: relative;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 10px 20px 0px 0px;
+    background-color:#fdfbfb00;
+    width: 100%;
+    height: 65px;
+}
+
+.image-home{
+    width: 200px;
+    height: 70px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.logo {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.categoria button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    background-color: #1A1A1A;
+    color: #f0e9e9;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;  
+}
+
+
+
+/* Espaçamento do container principal para o carrinho fixo no rodape */
+main {
+    padding-bottom: 90px;
+}
+
+/* Grelha de Cards dos Produtos */
+.produtos {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Card Individual */
+.produto {
+    display: flex;
+    flex-direction: row; /* ALTERADO: de column para row */
+    justify-content: space-between;
+    align-items: flex-start; /* Alinha os itens ao topo */
+    border: 1px solid #ececec;
+    padding: 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    background-color: #f2f2f2;
+}
+
+.produto-imagem {
+    width: 140px; /* Tamanho fixo ou proporcional */
+    height: 140px;
+    object-fit: cover; /* Garante que a imagem não distorça */
+    border-radius: 10px;
+    margin-bottom: 0; /* Remove a margem inferior antiga */
+}
+
+.produto-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Faz o texto ocupar o espaço restante */
+    margin-right: 1rem; /* Dá espaço para a imagem à direita */
+}
+
+.produto-nome {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.produto-observacao {
+    height: 60px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.produto-acao {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Alinha à esquerda no container de texto */
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.produto-preco {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.quantidade {
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: #e30613;
+}
+
+.quantidade button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: #e30613;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantidade-valor {
+    width: 26px;
+    text-align: center;
+    font-size: 1.2rem;
+    user-select: none;
+    color: white;
+}
+
+/* Carrinho Fixo */
+.carrinho {
+    max-width: 500px;
+    margin-left: 10px;
+    max-height: 1000px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #1A1A1A;
+    color: #fff;
+    z-index: 100;
+    border-radius: 10px 10px 0px 0px;
+}
+
+.carrinho-icone {
+    font-size: 2rem;
+    color: #fff; 
+}
+
+.carrinho-fixa {
+    display: flex;
+    cursor: pointer;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.5rem 1.5rem;
+}
+
+.quantidade-item {
+    flex: 1;
+    margin-left: 1rem;
+}
+
+.valor-total {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.painel-carrinho {
+    padding: 1.5rem;
+    overflow-y: auto;
+    border-top: 1px solid #ccc;
+    background-color: #fff;
+    color: #222;
+    transition: max-height 0.6s ease, padding 0.3s ease;
+}
+
+.painel-carrinho.oculto {
+    display: block; /* Mantém o elemento no fluxo, mas invisível */
+    max-height: 0;
+    padding: 0 1.5rem;
+}
+
+.painel-carrinho:not(.oculto) {
+    max-height: 60vh;
+    padding: 1.5rem;
+    border-top: 1px solid #ccc;
+}
+
+.resumo-carrinho {
+    margin-bottom: 1rem;
+}
+
+.lista-carrinho {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-carrinho li {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    border-radius: 10px;
+    box-shadow: 4px 6px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.total-carrinho {
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.btn-finalizar {
+    background-color: #e30613;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Modal */
+.modal-sobreposto {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    z-index: 200;
+}
+
+.modal-sobreposto.oculto,
+.oculto {
+    display: none;
+}
+
+.modal-conteudo {
+    background-color: #fff;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    border-radius: 10px;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.modal-fechar {
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.campo {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: #3a3a3a;
+    margin-bottom: 5px;
+}
+
+.campo input, 
+.campo textarea, 
+.campo select {
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.campo input:focus, 
+.campo textarea:focus, 
+.campo select:focus {
+    outline: none;
+    border-color: #e30613;
+}
+
+.btn-salvar {
+    padding: 10px 15px;
+    background-color: #0de00d;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+/* ---------- Responsivo ---------- */
+
+/* No desktop o <nav> não altera o layout */
+.categorias {
+    display: contents;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 768px) {
+    /* iOS ignora background-attachment: fixed; um pseudo-elemento fixo funciona em todos */
+    body {
+        background: #1a1a1a;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: url('../img/plano-de-fundo.png') center / cover no-repeat;
+    }
+
+    /* Cabeçalho em duas linhas: home em cima, categorias embaixo */
+    .cabecalho {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 8px 10px 0;
+    }
+
+    .voltar {
+        flex: 1 1 100%;
+    }
+
+    .image-home {
+        width: auto;
+        height: 44px;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .categoria {
+        flex: 1 1 0;
+    }
+
+    .categoria button {
+        width: 100%;
+        padding: 0.75rem 0.3rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .produtos {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin: 1rem auto;
+        padding: 0 0.75rem;
+    }
+
+    .produto {
+        padding: 1rem;
+    }
+
+    .produto-info {
+        margin-right: 0.75rem;
+    }
+
+    .produto-nome {
+        font-size: 1.05rem;
+    }
+
+    .produto-imagem {
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Botões maiores para o dedo */
+    .quantidade button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .quantidade-valor {
+        width: 32px;
+    }
+
+    .produto-observacao {
+        font-size: 16px;
+    }
+
+    /* Carrinho: a margem de 10px + width 100% empurrava a barra para fora da tela */
+    .carrinho {
+        margin-left: 0;
+        max-width: none;
+        border-radius: 0;
+    }
+
+    .painel-carrinho:not(.oculto) {
+        max-height: 55vh;
+        padding: 1rem;
+    }
+
+    .btn-finalizar {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    /* Modal */
+    .modal-conteudo {
+        width: 92%;
+        padding: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-fechar {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .campo input,
+    .campo textarea,
+    .campo select {
+        font-size: 16px;
+        padding: 10px;
+    }
+}

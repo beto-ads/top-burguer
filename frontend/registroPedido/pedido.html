@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    <link rel="stylesheet" href="./pedido.css">
+    <title>TOP BURGER LANCHES</title>
+</head>
+<body>
+    <header class="cabecalho">
+       <a href="../../index.html" class="voltar">
+            <img src = "../img/home.png" alt = "Voltar para a página inicial" class="image-home">
+        </a>
+        <div class="logo">
+           
+        </div>
+        <nav class = "categorias">
+            <div class="categoria">
+                <button data-categoria="todos" class="categoria">Todos</button>
+                <button data-categoria="lanche">Lanche</button>
+            </div>
+            <div class="categoria">
+                <button data-categoria="porcao">Porção</button>
+            </div>
+            <div class="categoria">
+                <button data-categoria="bebida">Bebida</button>
+            </div>
+        </nav>
+    </header>   
+    <main>
+        <section class="produtos"></section>
+    </main>
+    <div class="carrinho">
+         
+        <div class="carrinho-fixa">
+            <span class="material-symbols-outlined carrinho-icone">keyboard_arrow_up</span>
+            <p class="valor-total">R$ 0</p>
+        </div>
+        <div class="painel-carrinho oculto">
+            <h2 class="resumo-carrinho">Resumo de Pedido</h2>
+            <ul class="lista-carrinho"></ul>
+            <button type="click" class="btn-finalizar">Finalizar Pedido</button>
+        </div>
+    </div>
+    <div class="modal-sobreposto oculto ">
+        <div class="modal-conteudo">
+            <div class="modal-cabecalho">
+                <h2>Confirmar Pedido</h2>
+                <button class="modal-fechar">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-corpo">
+                <form class = "form-cliente" id="form-cliente">
+                    <div class="campo">
+                        <label for="nomeCliente">Nome:</label>
+                        <input type="text" id="nomeCliente" name="nomeCliente" placeholder="Digite o nome do cliente" required>
+                        <label for="enderecoCliente">Endereço:</label>
+                        <input type="text" id="enderecoCliente" name="enderecoCliente" placeholder="Digite o endereço para entrega">
+                        <button type="submit" class="btn-salvar">Enviar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="../config.js"></script>
+    <script src="./pedido.js"></script>
+</body>
+</html>

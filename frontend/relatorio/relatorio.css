@@ -1,0 +1,283 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('../img/plano-de-fundo.png');
+    background-size: cover;
+}
+
+.image-home{
+    width: 200px;
+    height: 70px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.filtro-periodo{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1rem;
+    margin-left: 25px;
+    color: #ffffffc4;
+    text-transform: uppercase;
+}
+
+#btnFiltrar{
+    border: none;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 1rem;
+}
+
+#btnLimpar{
+    border: none;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 1rem;
+}
+
+#btnImprimir{
+    border: none;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 1rem;
+    margin-top: 1rem;
+    margin-left: 25px;
+}
+
+.resumo-relatorio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.card-resumo {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.2rem;
+    background-color: #f2f2f2;
+    border-left: 5px solid #2a292a;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.resumo-titulo {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.resumo-valor {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #222;
+}
+
+.relatorio-pedido{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 1.5rem;
+    width: 80%;
+    margin-top: 1.5rem;
+    margin-left: 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.card-pedido{
+    display: flex;
+    flex-direction: column;
+    margin-top:auto;
+    border-radius: 12px;
+    border-left: 5px solid #121212;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    background-color: #f2f2f2;
+    min-height: auto;
+}
+
+.card-cabecalho{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 5px 10px 0px 5px;
+}
+
+.card-endereco{
+    margin: 0;
+    
+    margin: 5px;
+    border-bottom: 1px solid black;
+}
+
+.card-itens{
+    margin: 0;
+    list-style-type: none;
+    padding-left: 5px;
+    padding-bottom: 5px;
+}
+
+.card-itens li{
+    display: flex;
+    justify-content: space-between;
+    padding-right: 10px;
+    margin-bottom: 10px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-total{
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: right;
+    padding: 5px 10px 0px 5px;
+    margin: 5px;
+    color: #161616;
+    border-top: 1px solid black;
+}
+
+/* ---------- Responsivo (só na tela: "screen" impede que valha na impressão) ---------- */
+
+@media screen and (max-width: 768px) {
+    body {
+        background: #1a1a1a;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: url('../img/plano-de-fundo.png') center / cover no-repeat;
+    }
+
+    .voltar {
+        display: block;
+        padding: 8px 10px 0;
+    }
+
+    .image-home {
+        display: block;
+        width: auto;
+        height: 44px;
+    }
+
+    /* Filtro: rótulo + campo, e botões em linha inteira */
+    .filtro-periodo {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.6rem 0.8rem;
+        margin: 1rem 0.75rem 0;
+    }
+
+    .filtro-periodo input[type="date"] {
+        font-size: 16px;
+        padding: 8px;
+        border: none;
+        border-radius: 8px;
+    }
+
+    #btnFiltrar,
+    #btnLimpar {
+        grid-column: 1 / -1;
+        padding: 12px;
+    }
+
+    #btnImprimir {
+        display: block;
+        width: calc(100% - 1.5rem);
+        margin: 0.75rem 0.75rem 0;
+        padding: 12px;
+    }
+
+    .resumo-relatorio {
+        margin: 1rem 0;
+        padding: 0 0.75rem;
+    }
+
+    .relatorio-pedido {
+        grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+        width: auto;
+        margin: 1rem 0.75rem;
+        gap: 1rem;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    /* Cards de resumo compactos: título à esquerda, valor à direita */
+    .card-resumo {
+        flex: 1 1 100%;
+        min-width: 0;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .resumo-valor {
+        font-size: 1.3rem;
+    }
+
+    .relatorio-pedido {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        font-size: 13px;
+    }
+}
+
+/* ---------- Impressão (SEMPRE por último) ---------- */
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .voltar,
+    .filtro-periodo,
+    #btnImprimir {
+        display: none;
+    }
+
+    .resumo-relatorio {
+        max-width: none;
+        margin: 0 0 12px;
+        padding: 0;
+    }
+
+    .card-resumo {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        border-left: 5px solid #e30613;
+        background: #fff;
+    }
+
+    .relatorio-pedido {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: auto;
+        gap: 12px;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .card-pedido {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        border-left: 5px solid #121212;
+        background: #fff;
+        min-height: auto;
+        margin: 0;
+        break-inside: avoid;
+    }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./relatorio.css">
+    <title>Document</title>
+</head>
+<body>
+    <a href="../../index.html" class="voltar">
+        <img src = "../img/home.png" alt = "Voltar para a página inicial" class="image-home">
+    </a>
+    <div class="filtro-periodo">
+        <label for="dataInicio">De:</label>
+        <input type="date" id="dataInicio">
+        <label for="dataFim">Até:</label>
+        <input type="date" id="dataFim">
+        <button id="btnFiltrar">Filtrar</button>
+        <button id="btnLimpar" type="button">Limpar filtro</button>
+    </div>
+    <button id="btnImprimir" class="btn-imprimir">Gerar PDF</button>
+    <div class="resumo-relatorio">
+        <div class="card-resumo">
+            <span class="resumo-titulo">Total vendido</span>
+            <span class="resumo-valor" id="resumoTotal">R$ 0,00</span>
+        </div>
+        <div class="card-resumo">
+            <span class="resumo-titulo">Pedidos</span>
+            <span class="resumo-valor" id="resumoQuantidade">0</span>
+        </div>
+        <div class="card-resumo">
+            <span class="resumo-titulo">Ticket médio</span>
+            <span class="resumo-valor" id="resumoTicket">R$ 0,00</span>
+        </div>
+    </div>
+    <section class="relatorio-pedido"></section>
+    <script src="../config.js"></script>
+    <script src="./relatorio.js"></script>
+</body>
+</html>

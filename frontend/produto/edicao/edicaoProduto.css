@@ -1,0 +1,348 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url('../../img/plano-de-fundo.png');
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    
+}
+
+.logo{
+   margin-right: auto;
+}
+
+.categoria button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    background-color: #f2f2f2;
+    color: #222;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+
+}
+
+.categoria button:hover {
+    background-color: #7ccfda;
+}
+
+.produto-editavel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+    gap: 1.5rem;
+    width: 90%;
+    max-width: 1200px;
+    margin: 1.5rem auto; 
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.produto-principal {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    /* Se pretender a borda preta à esquerda como no seu original, descomente a linha abaixo: */
+    /* border-left: 5px solid #121212; */
+}
+
+.produto-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding-right: 0.8rem;
+}
+
+.produto-nome {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 0.2rem;
+}
+
+.produto-descricao {
+    color: #555;
+    margin-bottom: 0.4rem;
+}
+
+.produto-preco {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #000;
+    margin-bottom: 0.8rem;
+}
+
+.produto-acao {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.produto-imagem {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.btn-edicao{
+    background-color: rgba(0, 79, 190, 0.758);
+    color: #f2f2f2;
+    padding: 0.6rem;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-edicao:hover{
+    padding: 0.8rem;
+     background-color: rgba(20, 93, 196, 0.758);
+}
+
+.btn-excluir{
+    background-color: #e30613;
+    color: #f2f2f2;
+    padding: 0.6rem;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.btn-excluir:hover{
+    padding: 0.8rem;
+    background-color: #e7626b;
+}
+
+.oculto {
+    display: none;
+}
+
+.modal-sobreposto{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    z-index: 200;
+}
+
+.modal-sobreposto.oculto{
+    display: none;
+}
+
+.modal-conteudo{
+    background-color: #fff;
+    padding: 40px;
+    max-width: 500px;
+    height: 80%;
+    border-radius: 10px;
+    box-shadow: 4px 6px 10px rgba(11, 107, 241, 0.758);
+}
+
+.image-home{
+    width: 200px;
+    height: 70px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.modal-cabecalho{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-fechar{
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.campo{
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+.campo label{
+    text-transform: uppercase;
+    font-size: 1rem;
+    color: #3a3a3a;
+    
+}
+
+.campo input, 
+.campo textarea, 
+.campo select{
+    padding: 5px;
+    border: 1px solid #3d3d3d;
+    
+    border-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.campo input:focus, 
+.campo textarea:focus, 
+.campo select:focus{
+    outline: none;
+    border-color: #e30613;
+}
+
+.btn-salvar{
+    padding: 10px 15px;
+    background-color: #0de00d;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    margin-right: 40%;
+    font-size: 15px;
+}
+
+.btn-cancelar{
+     padding: 10px 15px;
+    background-color: #eb2506;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+/* ---------- Responsivo ---------- */
+
+/* Evita estouro em telas menores que 320px */
+.produto-editavel {
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+
+/* O modal tinha height: 80% fixo e cortava os campos em telas baixas
+   (celular deitado, teclado aberto) */
+@media (max-width: 768px), (max-height: 700px) {
+    .modal-conteudo {
+        width: 92%;
+        height: auto;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        background: #1a1a1a;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: url('../../img/plano-de-fundo.png') center / cover no-repeat;
+    }
+
+    .cabecalho {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 8px 10px;
+    }
+
+    .voltar {
+        flex: 1 1 100%;
+    }
+
+    .image-home {
+        width: auto;
+        height: 44px;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .categoria {
+        flex: 1 1 0;
+    }
+
+    .categoria button {
+        width: 100%;
+        padding: 0.75rem 0.3rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .produto-editavel {
+        width: 94%;
+        gap: 1rem;
+    }
+
+    .produto-principal {
+        padding: 0.8rem;
+    }
+
+    .produto-imagem {
+        width: 90px;
+        height: 90px;
+    }
+
+    .btn-edicao,
+    .btn-excluir {
+        min-height: 44px;
+    }
+
+    .modal-conteudo {
+        padding: 20px;
+    }
+
+    .modal-fechar {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .campo input,
+    .campo textarea,
+    .campo select {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .btn-salvar,
+    .btn-cancelar {
+        width: 100%;
+        margin: 0 0 0.6rem;
+        padding: 14px;
+        font-size: 16px;
+    }
+}
+
+/* Em telas de toque o :hover "gruda" depois do toque, e o padding
+   maior do hover empurrava o layout */
+@media (hover: none) {
+    .btn-edicao:hover,
+    .btn-excluir:hover {
+        padding: 0.6rem;
+    }
+}

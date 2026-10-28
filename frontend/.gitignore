@@ -1,0 +1,22 @@
+# Ignores para o Backend Java / Maven
+**/target/
+**/*.class
+**/*.jar
+**/*.war
+
+# Ficheiros de IDEs (IntelliJ, VS Code, Eclipse)
+**/.idea/
+**/*.iml
+**/.vscode/
+**/.settings/
+**/.project/
+**/.classpath/
+
+# Uploads dinâmicos de utilizadores (mantém a pasta vazia via .gitkeep)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs e ficheiros temporários
+*.log
+.DS_Store
+Thumbs.db

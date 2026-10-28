@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./edicaoProduto.css">
+     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <title>TOP BURGER LANCHES</title>
+</head>
+<body>
+    <header class="cabecalho">
+        <a href="../../index.html" class="voltar">
+            <img src = "../../img/home.png" alt = "Voltar para a página inicial" class="image-home">
+        </a>
+        <div class="logo"></div>
+        <div class="categoria">
+            <button data-categoria="lanche">Lanche</button>
+        </div>
+        <div class="categoria">
+            <button data-categoria="bebida">Bebida</button>
+        </div>
+        <div class="categoria">
+            <button data-categoria="porcao">Porcao</button>
+        </div>
+    </header>
+    <main>
+        <section class="lista-edicao-produto produto-editavel">
+            
+        </section>
+        <div class="modal-sobreposto oculto">
+            <div class="modal-conteudo">
+                <div class="modal-cabecalho">
+                    <h2>Editar Produto</h2>
+                    <button class="modal-fechar">&times;</button>
+                </div>
+                <form class="form-edicao" id="form-edicao">
+                    <div class="campo">
+                    <label for="nomeProduto">Nome do Produto</label>
+                    <input type="text" name="nomeProduto" id="nomeProduto" required>
+                </div>
+                <div class="campo">
+                    <label for="precoUnitario">Preço Unitario</label>
+                    <input type="number" name="precoUnitario" id="precoUnitario" step="0.01" required>
+                </div>
+                <div class="campo">
+                    <label for="descricao">Descrição do Produto</label>
+                    <textarea name="descricao" id="descricao" placeholder="Descreva as informações do Produto" ></textarea>
+                    
+                </div>
+                <div class="campo">
+                    <label for="categoriaProduto">categoria</label>
+                    <select name="categoria" id="categoriaProduto" required>
+                        <option value= "" style="display:none">Selecione</option>
+                        <option value="lanche">Lanche</option>
+                        <option value="porcao">Porção</option>
+                        <option value="bebida">Bebidas</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="imagemProduto">Imagem</label>
+                    <input type="file" name="imagemProduto" id="imagemProduto" accept="image/*">
+                </div>
+                <button class="btn-salvar" type="submit">Salvar</button>
+                <button class="btn-cancelar" type="button">Cancelar</button>
+                </form>
+            </div>
+                
+        </div>
+    </main>
+    <script src="../../config.js"></script>
+    <script src="./edicaoProduto.js"></script>
+</body>
+</html>

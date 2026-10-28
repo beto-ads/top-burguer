@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./cadastroProduto.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <title>TOP BURGER LANCHES</title>
+</head>
+<body>
+    <header class="cabecalho">
+
+        <a href="../../index.html" class="voltar">
+            <img src = "../../img/home.png" alt = "Voltar para a página inicial" class="image-home">
+        </a>
+    </header>
+    <div class="pagina-cadastro">
+        <div class="card-formulario">
+            <form  id="formulario">
+                <h2 class="titulo">Cadastre seu Produto</h2>
+                <div class="campo">
+                    <label for="nomeProduto">Nome do Produto</label>
+                    <input type="text" name="nomeProduto" id="nomeProduto" required>
+                </div>
+                <div class="campo">
+                    <label for="precoUnitario">Preço Unitario</label>
+                    <input type="number" name="precoUnitario" id="precoUnitario" step="0.01" required>
+                    <div class="toast oculto"></div>
+                </div>
+                <div class="campo">
+                    <label for="descricao">Descrição do Produto</label>
+                    <textarea name="descricao" id="descricao" placeholder="Descreva as informações do Produto" ></textarea>
+                    
+                </div>
+                <div class="campo">
+                    <label for="categoriaProduto">categoria</label>
+                    <select name="categoria" id="categoriaProduto" required>
+                        <option value= "" style="display:none">Selecione</option>
+                        <option value="lanche">Lanche</option>
+                        <option value="porcao">Porção</option>
+                        <option value="bebida">Bebidas</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="imagemProduto">Imagem</label>
+                    <input type="file" name="imagemProduto" id="imagemProduto" accept="image/*">
+                </div>
+                <button class="btn-cadastro" type="submit">Cadastrar Produto</button>
+            </form>
+        </div>
+    </div>
+    <script src="../../config.js"></script>
+    <script src="./cadastroProduto.js"></script>
+    </body>
+    </html>
