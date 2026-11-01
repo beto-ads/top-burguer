@@ -6,4 +6,4 @@
 const EM_DESENVOLVIMENTO = window.location.port === '5500';
 const API_URL = EM_DESENVOLVIMENTO
     ? `http://${window.location.hostname || 'localhost'}:8080`
-    : '/api';
+    : '/api';   
